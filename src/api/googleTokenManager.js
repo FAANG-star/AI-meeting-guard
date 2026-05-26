@@ -168,7 +168,7 @@ class GoogleTokenManager {
       console.log('🔄 [TokenManager] Refreshing access token...');
 
       // Get client credentials
-      const clientId = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || 'your-google-client-id.apps.googleusercontent.com';
+      const clientId = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
       const clientSecret = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_SECRET;
       
       console.log('🔄 [TokenManager] Using client ID:', clientId ? `${clientId.substring(0, 20)}...` : 'NOT SET');

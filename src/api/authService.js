@@ -111,9 +111,13 @@ class AuthService {
       console.log('=== AUTH SERVICE: GOOGLE SIGN IN ===');
       
       // Start Google OAuth flow
+      const clientId = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
+      if (!clientId) {
+        throw new Error('Google Client ID not configured. Set EXPO_PUBLIC_GOOGLE_CLIENT_ID in .env');
+      }
       const redirectUri = `${this.baseURL}/oauth/google`;
       const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
-        `client_id=your-google-client-id.apps.googleusercontent.com&` +
+        `client_id=${encodeURIComponent(clientId)}&` +
         `redirect_uri=${encodeURIComponent(redirectUri)}&` +
         `response_type=code&` +
         `scope=email profile https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar&` +
